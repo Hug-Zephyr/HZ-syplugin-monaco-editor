@@ -1,8 +1,8 @@
 {
-    "name": "monaco-editor",
-    "author": "Zuoqiu Yingyi",
-    "url": "https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor",
-    "version": "0.2.5",
+    "name": "HZ-syplugin-monaco-editor",
+    "author": "Hug-Zephyr",
+    "url": "https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor",
+    "version": "0.2.6",
     "minAppVersion": "3.0.12",
     "keywords": [
         "代码",
@@ -67,9 +67,6 @@
         "openCollective": "",
         "patreon": "",
         "github": "",
-        "custom": [
-            "https://afdian.net/a/zuoqiu",
-            "https://ko-fi.com/zuoqiu"
-        ]
+        "custom": []
     }
 }

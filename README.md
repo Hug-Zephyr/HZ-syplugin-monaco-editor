@@ -1,40 +1,27 @@
-> **[READ ONLY] Subtree split of the [siyuan-packages-monorepo](https://github.com/Zuoqiu-Yingyi/siyuan-packages-monorepo) [/workspace/plugins/monaco-editor](https://github.com/Zuoqiu-Yingyi/siyuan-packages-monorepo/tree/main/workspace/plugins/monaco-editor)**
+# HZ-syplugin-monaco-editor
 
-<div align="center">
-<img alt="icon" src="./public/icon.png" style="width: 8em; height: 8em;">
+> 本插件基于 [Zuoqiu-Yingyi/siyuan-plugin-monaco-editor](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor) 修改而来。
+>
+> 如果你喜欢本插件，请打赏原作者, 而不是我：
+> - [爱发电](https://afdian.net/a/zuoqiu)
+> - [Ko-fi](https://ko-fi.com/zuoqiu)
+> 
+> 写给 Zuoqiu-Yingyi, 感谢开源, 侵删
 
----
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?include_prereleases&style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub Release Date](https://img.shields.io/github/release-date/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub License](https://img.shields.io/github/license/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/blob/main/LICENSE)
-[![GitHub last commit](https://img.shields.io/github/last-commit/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/commits/main)
-![GitHub repo size](https://img.shields.io/github/repo-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)
-![GitHub code size](https://img.shields.io/github/languages/code-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg?style=flat-square)
-![hits](https://hits.b3log.org/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg)
-[![GitHub all releases](https://img.shields.io/github/downloads/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/total?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases)
+## 用户指南
 
----
-</div>
+[简体中文](./public/README_zh_CN.md)
 
-## USER GUIDE
+## 开发者指南
 
-[简体中文](./public/README_zh_CN.md) \| [English](./public/README.md)
+### 发布步骤
 
-## DEVELOPER GUIDE
-
-### RELEASE STEPS
-
-1. Update the version number in `<subrepo-root-dir>/package.json` and `<subrepo-root-dir>/public/plugin.json`, then commit the changes in [monorepo](https://github.com/Zuoqiu-Yingyi/siyuan-packages-monorepo).
-2. Run script `./scripts/git-subtree/monaco-editor/push.ps1` with the folowing command in **monorepo root dir** to push the subtree to sub-repository (`dev` branch).
-   ```powershell
-   pwsh -f "./scripts/git-subtree/monaco-editor/push.ps1"
-   ```
-3. Create a pull request from `dev` branch to `main` branch in sub-repository.
-4. Merge the pull request.
-5. Await for the CD workflow `release-please.yml` to complete, it will create a *release pull request* in sub-repository.
-6. Merge the *release pull request*, it will create a new *pre-release* with current [changelog](./CHANGELOG.md) and a new *tag* with [semantic version](https://semver.org/) in sub-repository.
-7. Await for the CD workflow `build.yml` to complete, it will update the distribution files to `publish` branch in sub-repository.
-8. Await for the CD workflow `release-distribution.yml` to complete, it will create a new *pre-release* with an asset named `package.zip` and a new *tag* with timestamp in sub-repository.
+1. 更新 `package.json` 和 `public/plugin.json` 中的版本号，然后提交变更。
+2. 从 `dev` 分支向 `main` 分支创建合并请求（Pull Request）。
+3. 合并该合并请求。
+4. 等待 CD 工作流 `release-please.yml` 完成，它会自动创建一个 *发布合并请求*。
+5. 合并该 *发布合并请求*，它会根据当前 [更新日志](./CHANGELOG.md) 创建一个新的 *预发布* 以及一个遵循 [语义化版本](https://semver.org/) 的 *标签*。
+6. 等待 CD 工作流 `build.yml` 完成，它会将构建产物更新到 `publish` 分支。
 
 ## CHANGELOG
 

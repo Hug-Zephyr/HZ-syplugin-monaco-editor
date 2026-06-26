@@ -1,21 +1,33 @@
 <div align="center">
-<img alt="图标" src="https://cdn.jsdelivr.net/gh/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/public/icon.png" style="width: 8em; height: 8em;">
+<img alt="图标" src="https://cdn.jsdelivr.net/gh/Hug-Zephyr/HZ-syplugin-monaco-editor/public/icon.png" style="width: 8em; height: 8em;">
 
 ---
-[![GitHub 最新发行版本 (最新一次发行/预发行)](https://img.shields.io/github/v/release/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?include_prereleases&style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub 最新发行时间](https://img.shields.io/github/release-date/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub 许可证](https://img.shields.io/github/license/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/blob/main/LICENSE)
-[![GitHub 最后一次提交时间](https://img.shields.io/github/last-commit/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/commits/main)
-![GitHub 仓库大小](https://img.shields.io/github/repo-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)
-![GitHub 代码大小](https://img.shields.io/github/languages/code-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg?style=flat-square)
-![查看次数](https://hits.b3log.org/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg)
-[![GitHub 发行版本下载次数](https://img.shields.io/github/downloads/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/total?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases)
+[![GitHub 最新发行版本 (最新一次发行/预发行)](https://img.shields.io/github/v/release/Hug-Zephyr/HZ-syplugin-monaco-editor?include_prereleases&style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases/latest)
+[![GitHub 最新发行时间](https://img.shields.io/github/release-date/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases/latest)
+[![GitHub 许可证](https://img.shields.io/github/license/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/blob/main/LICENSE)
+[![GitHub 最后一次提交时间](https://img.shields.io/github/last-commit/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/commits/main)
+![GitHub 仓库大小](https://img.shields.io/github/repo-size/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)
+![GitHub 代码大小](https://img.shields.io/github/languages/code-size/Hug-Zephyr/HZ-syplugin-monaco-editor.svg?style=flat-square)
+![查看次数](https://hits.b3log.org/Hug-Zephyr/HZ-syplugin-monaco-editor.svg)
+[![GitHub 发行版本下载次数](https://img.shields.io/github/downloads/Hug-Zephyr/HZ-syplugin-monaco-editor/total?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases)
+</div>
 
 ---
+
+> 本插件基于 [Zuoqiu-Yingyi/siyuan-plugin-monaco-editor](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor) 修改而来。
+>
+> 如果你喜欢本插件，请打赏原作者, 而不是我：
+> - [爱发电](https://afdian.net/a/zuoqiu)
+> - [Ko-fi](https://ko-fi.com/zuoqiu)
+> 
+> 写给 Zuoqiu-YingyiP: 感谢开源, 侵删
+
+
+# 源README
+
 简体中文 \| [English](./README.md)
 
 ---
-</div>
 
 # 集成编辑环境 (Integrated Edit Environment, IEE)
 
@@ -23,7 +35,7 @@
 
 ## 预览
 
-![预览图片](https://cdn.jsdelivr.net/gh/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/public/preview.png)
+![预览图片](https://cdn.jsdelivr.net/gh/Hug-Zephyr/HZ-syplugin-monaco-editor/public/preview.png)
 
 ## 功能介绍
 
@@ -154,4 +166,4 @@
 
 ## 更改日志
 
-[CHANGELOG.md](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/blob/main/CHANGELOG.md)
+[CHANGELOG.md](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/blob/main/CHANGELOG.md)

@@ -1,21 +1,31 @@
 <div align="center">
-<img alt="icon" src="https://cdn.jsdelivr.net/gh/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/public/icon.png" style="width: 8em; height: 8em;">
+<img alt="icon" src="https://cdn.jsdelivr.net/gh/Hug-Zephyr/HZ-syplugin-monaco-editor/public/icon.png" style="width: 8em; height: 8em;">
 
 ---
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?include_prereleases&style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub Release Date](https://img.shields.io/github/release-date/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases/latest)
-[![GitHub License](https://img.shields.io/github/license/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/blob/main/LICENSE)
-[![GitHub last commit](https://img.shields.io/github/last-commit/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/commits/main)
-![GitHub repo size](https://img.shields.io/github/repo-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor?style=flat-square)
-![GitHub code size](https://img.shields.io/github/languages/code-size/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg?style=flat-square)
-![hits](https://hits.b3log.org/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor.svg)
-[![GitHub all releases](https://img.shields.io/github/downloads/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/total?style=flat-square)](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/releases)
+[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/Hug-Zephyr/HZ-syplugin-monaco-editor?include_prereleases&style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases/latest)
+[![GitHub Release Date](https://img.shields.io/github/release-date/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases/latest)
+[![GitHub License](https://img.shields.io/github/license/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/blob/main/LICENSE)
+[![GitHub last commit](https://img.shields.io/github/last-commit/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/commits/main)
+![GitHub repo size](https://img.shields.io/github/repo-size/Hug-Zephyr/HZ-syplugin-monaco-editor?style=flat-square)
+![GitHub code size](https://img.shields.io/github/languages/code-size/Hug-Zephyr/HZ-syplugin-monaco-editor.svg?style=flat-square)
+![hits](https://hits.b3log.org/Hug-Zephyr/HZ-syplugin-monaco-editor.svg)
+[![GitHub all releases](https://img.shields.io/github/downloads/Hug-Zephyr/HZ-syplugin-monaco-editor/total?style=flat-square)](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/releases)
+</div>
 
 ---
+> This plugin is based on [Zuoqiu-Yingyi/siyuan-plugin-monaco-editor](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor).
+>
+> If you like this plugin, please donate to the original author, not me:
+> - [Afdian](https://afdian.net/a/zuoqiu)
+> - [Ko-fi](https://ko-fi.com/zuoqiu)
+>
+> To Zuoqiu-Yingyi: thank you for open source.
+
+# souce README
+
 [简体中文](./README_zh_CN.md) \| English
 
 ---
-</div>
 
 # Integrated Edit Environment (IEE)
 
@@ -23,7 +33,7 @@ A plugin for [SiYuan Note](https://github.com/siyuan-note/siyuan) that not only 
 
 ## PREVIEW
 
-![preview image](https://cdn.jsdelivr.net/gh/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/public/preview.png)
+![preview image](https://cdn.jsdelivr.net/gh/Hug-Zephyr/HZ-syplugin-monaco-editor/public/preview.png)
 
 ## Feature Introduction
 
@@ -154,4 +164,4 @@ This panel displays the markdown/kramdown source code of the currently edited bl
 
 ## CHANGELOG
 
-[CHANGELOG.md](https://github.com/Zuoqiu-Yingyi/siyuan-plugin-monaco-editor/blob/main/CHANGELOG.md)
+[CHANGELOG.md](https://github.com/Hug-Zephyr/HZ-syplugin-monaco-editor/blob/main/CHANGELOG.md)
