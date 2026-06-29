@@ -40,6 +40,9 @@ export interface IMenu {
     history1: boolean; // 文件历史 (历史面板)
     history2: boolean; // 文档历史 (文档历史)
     snapshot: boolean; // 快照
+    doctree: boolean; // 文档树菜单
+    block: boolean; // 块菜单
+    link: boolean; // 超链接菜单
 
     open: IMouseOperation; // 菜单打开操作
 }

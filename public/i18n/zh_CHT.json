@@ -580,6 +580,14 @@
             "title": "常規設定"
         },
         "menuSettings": {
+            "block": {
+                "description": "塊圖示的上下文選單（右鍵選單）",
+                "title": "塊選單"
+            },
+            "doctree": {
+                "description": "文檔樹的上下文選單（右鍵選單）",
+                "title": "文檔樹選單"
+            },
             "history1": {
                 "description": "檔案歷史面板的上下文選單（右鍵選單）",
                 "title": "檔案歷史選單"
@@ -587,6 +595,10 @@
             "history2": {
                 "description": "文件歷史面板的上下文選單（右鍵選單）",
                 "title": "文件歷史選單"
+            },
+            "link": {
+                "description": "超連結的上下文選單（右鍵選單）",
+                "title": "超連結選單"
             },
             "shorthand": {
                 "description": "收集箱的上下文選單（右鍵選單）",

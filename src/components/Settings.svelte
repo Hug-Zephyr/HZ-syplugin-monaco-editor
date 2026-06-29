@@ -206,18 +206,18 @@
 
     <!-- 菜单面板 -->
     <Panel display={panels[1].key === focusPanel}>
-        <!-- 代码片段右键菜单 -->
+        <!-- 文档树菜单 -->
         <Item
-            title={i18n.settings.menuSettings.snippet.title}
-            text={i18n.settings.menuSettings.snippet.description}
+            title={i18n.settings.menuSettings.doctree.title}
+            text={i18n.settings.menuSettings.doctree.description}
         >
             <Input
                 slot="input"
                 type={ItemType.checkbox}
-                settingKey="Snippet"
-                settingValue={config.operates.menu.snippet}
+                settingKey="Document Tree"
+                settingValue={config.operates.menu.doctree}
                 on:changed={async e => {
-                    config.operates.menu.snippet = e.detail.value;
+                    config.operates.menu.doctree = e.detail.value;
                     await updated();
                 }}
             />
@@ -235,6 +235,23 @@
                 settingValue={config.operates.menu.shorthand}
                 on:changed={async e => {
                     config.operates.menu.shorthand = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+
+        <!-- 代码片段右键菜单 -->
+        <Item
+            title={i18n.settings.menuSettings.snippet.title}
+            text={i18n.settings.menuSettings.snippet.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Snippet"
+                settingValue={config.operates.menu.snippet}
+                on:changed={async e => {
+                    config.operates.menu.snippet = e.detail.value;
                     await updated();
                 }}
             />
@@ -286,6 +303,40 @@
                 settingValue={config.operates.menu.snapshot}
                 on:changed={async e => {
                     config.operates.menu.snapshot = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+
+        <!-- 块菜单 -->
+        <Item
+            title={i18n.settings.menuSettings.block.title}
+            text={i18n.settings.menuSettings.block.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Block"
+                settingValue={config.operates.menu.block}
+                on:changed={async e => {
+                    config.operates.menu.block = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+
+        <!-- 超链接菜单 -->
+        <Item
+            title={i18n.settings.menuSettings.link.title}
+            text={i18n.settings.menuSettings.link.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Link"
+                settingValue={config.operates.menu.link}
+                on:changed={async e => {
+                    config.operates.menu.link = e.detail.value;
                     await updated();
                 }}
             />

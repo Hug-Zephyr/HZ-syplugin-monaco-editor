@@ -580,6 +580,14 @@
             "title": "General Settings"
         },
         "menuSettings": {
+            "block": {
+                "description": "Context menu for block icon",
+                "title": "Block Menu"
+            },
+            "doctree": {
+                "description": "Context menu for document tree",
+                "title": "Document Tree Menu"
+            },
             "history1": {
                 "description": "Context menu for file history panel",
                 "title": "File History Menu"
@@ -587,6 +595,10 @@
             "history2": {
                 "description": "Context menu for document history panel",
                 "title": "Document History Menu"
+            },
+            "link": {
+                "description": "Context menu for hyperlinks",
+                "title": "Link Menu"
             },
             "shorthand": {
                 "description": "Context menu for shorthand collection",

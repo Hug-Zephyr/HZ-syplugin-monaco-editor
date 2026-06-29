@@ -54,6 +54,9 @@ export const DEFAULT_CONFIG: IConfig = {
             history1: true,
             history2: true,
             snapshot: true,
+            doctree: true,
+            block: true,
+            link: true,
             open: {
                 enable: true,
                 mouse: {

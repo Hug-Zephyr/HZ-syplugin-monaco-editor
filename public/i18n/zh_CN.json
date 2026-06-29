@@ -580,6 +580,14 @@
             "title": "常规设置"
         },
         "menuSettings": {
+            "block": {
+                "description": "块图标的上下文菜单（右键菜单）",
+                "title": "块菜单"
+            },
+            "doctree": {
+                "description": "文档树的上下文菜单（右键菜单）",
+                "title": "文档树菜单"
+            },
             "history1": {
                 "description": "文件历史面板的上下文菜单（右键菜单）",
                 "title": "文件历史菜单"
@@ -587,6 +595,10 @@
             "history2": {
                 "description": "文档历史面板的上下文菜单（右键菜单）",
                 "title": "文档历史菜单"
+            },
+            "link": {
+                "description": "超链接的上下文菜单（右键菜单）",
+                "title": "超链接菜单"
             },
             "shorthand": {
                 "description": "收集箱的上下文菜单（右键菜单）",

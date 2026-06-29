@@ -834,6 +834,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
 
     /* 文档树菜单弹出事件监听器 */
     protected readonly doctreeMenuEventListener = (e: IOpenMenuDocTreeEvent) => {
+        if (!this.config.operates.menu.doctree) return;
         // this.logger.debug(e);
 
         const submenu: siyuan.IMenuItemOption[] = [];
@@ -978,6 +979,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
 
     /* 块菜单弹出事件监听器 */
     protected readonly blockMenuEventListener = (e: CustomEvent<BlockMenuDetail>) => {
+        if (!this.config.operates.menu.block) return;
         const context = getBlockMenuContext(e.detail);
 
         if (!context.isMultiBlock) { // 非多个块
@@ -1093,6 +1095,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
 
     /* 超链接菜单打开事件监听器 */
     protected readonly linkMenuEventListener = (e: IOpenMenuLinkEvent) => {
+        if (!this.config.operates.menu.link) return;
         const element = e.detail.element;
         const href = element.dataset.href || "";
         const submenu: siyuan.IMenuItemOption[] = [];
