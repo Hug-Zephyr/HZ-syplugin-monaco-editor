@@ -292,8 +292,8 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                     this.editorDock = {
                         dock: this.addDock({
                             config: {
-                                position: "BottomRight",
-                                size: { width: 0, height: 256 },
+                                position: "LeftTop",
+                                size: { width: 256, height: 0 },
                                 icon: "iconCode",
                                 title: this.i18n.dock.title,
                                 show: true,
