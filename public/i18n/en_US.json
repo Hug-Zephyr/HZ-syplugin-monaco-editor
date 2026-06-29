@@ -24,7 +24,10 @@
         "refresh": {
             "ariaLabel": "Save changes in real time"
         },
-        "title": "Code Edit"
+        "title": "Code Edit",
+        "wholeDoc": {
+            "ariaLabel": "Always show the entire document"
+        }
     },
     "editor": {
         "action": {

@@ -24,7 +24,10 @@
         "refresh": {
             "ariaLabel": "實時保存更改"
         },
-        "title": "程式碼編輯"
+        "title": "程式碼編輯",
+        "wholeDoc": {
+            "ariaLabel": "只顯示整個文檔"
+        }
     },
     "editor": {
         "action": {

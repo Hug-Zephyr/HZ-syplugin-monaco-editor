@@ -37,6 +37,7 @@
     export let realTime: boolean = false; // 是否启用实时更新模式
     export let inline: Inline = Inline.mark; // 是否启用 kramdown 模式
     export let language: Language = Language.kramdown; // 是否启用 kramdown 模式
+    export let wholeDoc: boolean = false; // 是否只显示整个文档
 
     export let bar: IBar = {
         // 标题栏配置
@@ -98,6 +99,22 @@
                         plugin.config.dock.editor.language = Language.markdown;
                     }
                     props.active.set(active);
+                    plugin.updateConfig();
+                },
+            },
+            {
+                // 只显示整个文档按钮
+                icon: "#iconFile",
+                type: "wholeDoc",
+                active: wholeDoc,
+                ariaLabel: plugin.i18n.dock.wholeDoc.ariaLabel,
+                tooltipsDirection: TooltipsDirection.sw,
+                onClick: (_e, _element, props) => {
+                    let active = get(props.active);
+                    active = !active;
+                    wholeDoc = active;
+                    props.active.set(active);
+                    plugin.config.dock.editor.wholeDoc = active;
                     plugin.updateConfig();
                 },
             },

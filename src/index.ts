@@ -91,6 +91,7 @@ import type {
     IOpenMenuInboxEvent,
     IOpenMenuLinkEvent,
     IOpenSiyuanUrlPluginEvent,
+    ISwitchProtyleEvent,
 } from "@workspace/types/siyuan/events";
 import type {
     BlockID,
@@ -303,6 +304,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                                 realTime: this.config.dock.editor.realTime,
                                 inline: this.config.dock.editor.inline,
                                 language: this.config.dock.editor.language,
+                                wholeDoc: this.config.dock.editor.wholeDoc,
                             } as IDockData,
                             type: "-dock-editor",
                             init() {
@@ -396,6 +398,9 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 /* 思源 URL */
                 this.eventBus.on("open-siyuan-url-plugin", this.openSiyuanUrlEventListener);
 
+                /* 编辑器切换 */
+                this.eventBus.on("switch-protyle", this.switchProtyleEventListener);
+
                 // /* 快捷键/命令 */
                 // this.addCommand({
                 //     langKey: "openDesktopWindow",
@@ -441,6 +446,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         // this.eventBus.off("open-menu-blockref", this.blockRefMenuEventListener);
         this.eventBus.off("open-menu-link", this.linkMenuEventListener);
         this.eventBus.off("open-siyuan-url-plugin", this.openSiyuanUrlEventListener);
+        this.eventBus.off("switch-protyle", this.switchProtyleEventListener);
     }
 
     openSetting(): void {
@@ -799,6 +805,16 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         }
     }
 
+    /* 编辑器切换事件监听器 */
+    protected readonly switchProtyleEventListener = (e: ISwitchProtyleEvent) => {
+        if (this.config.dock.editor.wholeDoc) {
+            const rootID = e.detail.protyle?.block?.rootID;
+            if (rootID) {
+                this.updateDockEditor(rootID);
+            }
+        }
+    }
+
     /* 编辑器点击事件监听器 */
     protected readonly clickEditorContentEventListener = (e: IClickEditorContentEvent) => {
         // this.logger.debug(e);
@@ -811,7 +827,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         else {
             block_id = getNodeID(e.detail.event);
         }
-        if (block_id) {
+        if (block_id && !this.config.dock.editor.wholeDoc) {
             this.updateDockEditor(block_id);
         }
     }
@@ -966,7 +982,9 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
 
         if (!context.isMultiBlock) { // 非多个块
             /* 更新侧边栏编辑器 */
-            this.updateDockEditor(context.id);
+            if (!this.config.dock.editor.wholeDoc) {
+                this.updateDockEditor(context.id);
+            }
 
             /* 添加菜单项 */
             const facadeOptions: Partial<IFacadeOptions> = {

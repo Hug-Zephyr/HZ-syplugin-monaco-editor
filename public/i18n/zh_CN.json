@@ -24,7 +24,10 @@
         "refresh": {
             "ariaLabel": "实时保存更改"
         },
-        "title": "代码编辑"
+        "title": "代码编辑",
+        "wholeDoc": {
+            "ariaLabel": "只显示整个文档"
+        }
     },
     "editor": {
         "action": {

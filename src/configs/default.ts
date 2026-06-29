@@ -110,6 +110,7 @@ export const DEFAULT_CONFIG: IConfig = {
             realTime: false,
             inline: Inline.span,
             language: Language.markdown,
+            wholeDoc: false,
         },
         explorer: {
             enable: false,

@@ -109,6 +109,7 @@ export interface IEditorDock {
     realTime: boolean; // 是否启用实时更新
     inline: number; // 行内元素模式 (Inline 枚举值)
     language: number; // 语言模式 (Language 枚举值)
+    wholeDoc: boolean; // 是否只显示整个文档
 }
 
 /* 侧边面板 */

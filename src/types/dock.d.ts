@@ -23,4 +23,5 @@ export interface IDockData {
     realTime: boolean;
     inline: Inline;
     language: Language;
+    wholeDoc: boolean;
 }
