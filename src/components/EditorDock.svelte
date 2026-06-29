@@ -55,6 +55,8 @@
                     active = !active;
                     realTime = active;
                     props.active.set(active);
+                    plugin.config.dock.editor.realTime = active;
+                    plugin.updateConfig();
                 },
             },
             {
@@ -69,10 +71,13 @@
                     active = !active;
                     if (active) {
                         inline = Inline.span;
+                        plugin.config.dock.editor.inline = Inline.span;
                     } else {
                         inline = Inline.mark;
+                        plugin.config.dock.editor.inline = Inline.mark;
                     }
                     props.active.set(active);
+                    plugin.updateConfig();
                 },
             },
             {
@@ -87,10 +92,13 @@
                     active = !active;
                     if (active) {
                         language = Language.kramdown;
+                        plugin.config.dock.editor.language = Language.kramdown;
                     } else {
                         language = Language.markdown;
+                        plugin.config.dock.editor.language = Language.markdown;
                     }
                     props.active.set(active);
+                    plugin.updateConfig();
                 },
             },
             {

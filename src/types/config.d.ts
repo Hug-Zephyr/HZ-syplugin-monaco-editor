@@ -105,7 +105,10 @@ export interface IExplorerDock {
 
 /* 编辑器面板设置项 */
 export interface IEditorDock {
-    enable: boolean; // 是否开启文件资源管理器
+    enable: boolean; // 是否开启编辑器面板
+    realTime: boolean; // 是否启用实时更新
+    inline: number; // 行内元素模式 (Inline 枚举值)
+    language: number; // 语言模式 (Language 枚举值)
 }
 
 /* 侧边面板 */

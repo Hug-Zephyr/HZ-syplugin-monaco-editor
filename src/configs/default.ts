@@ -19,6 +19,7 @@ import type { IConfig, IMonacoEditorOptions } from "@/types/config";
 import { OpenScheme } from "@/utils/url";
 import { AssetsUploadMode } from "@/vditor/asset";
 import { MouseButton } from "@workspace/utils/shortcut";
+import { Language, Inline } from "@/handlers/block";
 
 export function getCodeFontFamily(
     element: HTMLElement = document.documentElement,
@@ -106,6 +107,9 @@ export const DEFAULT_CONFIG: IConfig = {
     dock: {
         editor: {
             enable: true,
+            realTime: false,
+            inline: Inline.span,
+            language: Language.markdown,
         },
         explorer: {
             enable: true,

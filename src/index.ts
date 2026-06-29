@@ -300,9 +300,9 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                             },
                             data: {
                                 id: "",
-                                realTime: false,
-                                inline: Inline.mark,
-                                language: Language.kramdown,
+                                realTime: this.config.dock.editor.realTime,
+                                inline: this.config.dock.editor.inline,
+                                language: this.config.dock.editor.language,
                             } as IDockData,
                             type: "-dock-editor",
                             init() {
