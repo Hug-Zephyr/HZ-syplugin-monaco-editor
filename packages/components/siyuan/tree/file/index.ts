@@ -18,9 +18,9 @@ import type { Writable } from "svelte/store";
 
 /* 文档树项类型 */
 export enum FileTreeNodeType {
-    Root = "navigation-root", // 根节点
-    File = "navigation-file", // 文件节点
-    Folder = "navigation-folder", // 文件夹节点
+    Root = "explorer-root", // 根节点
+    File = "explorer-file", // 文件节点
+    Folder = "explorer-folder", // 文件夹节点
 }
 
 /* 树数据结构 */

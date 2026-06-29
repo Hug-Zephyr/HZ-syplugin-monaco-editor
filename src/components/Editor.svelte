@@ -220,7 +220,7 @@
     // monaco editor 资源目录
     const vs = (() => {
         switch (true) {
-            case import.meta.env.DEV: // 开发模式
+            case false: // 开发模式 (Vite dev server, only works with vite dev not vite build)
                 return "node_modules/monaco-editor/min/vs";
 
             case import.meta.env.PROD: // 生产环境

@@ -25,7 +25,6 @@
 
 <ul
     class="b3-list b3-list--background"
-    data-url={root.path}
 >
     <Node
         on:open

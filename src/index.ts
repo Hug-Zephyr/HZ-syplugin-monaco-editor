@@ -497,7 +497,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
 
     /* 更新侧边栏编辑器内容 */
     public updateDockEditor(id: BlockID): void {
-        if (this.editorDock.model && this.editorDock.component) {
+        if (this.editorDock?.model && this.editorDock?.component) {
             this.editorDock.model.data.id = id;
             this.editorDock.component.$set({ id });
         }

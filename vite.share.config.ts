@@ -45,7 +45,6 @@ export default {
         rollupOptions: {
             external: [
                 "siyuan",
-                "@siyuan-community/siyuan-sdk",
                 /^@electron\/.*$/,
             ],
             output: {
