@@ -106,13 +106,13 @@ export const DEFAULT_CONFIG: IConfig = {
     },
     dock: {
         editor: {
-            enable: true,
+            enable: false,
             realTime: false,
             inline: Inline.span,
             language: Language.markdown,
         },
         explorer: {
-            enable: true,
+            enable: false,
             safe: true,
             permission: {
                 protected: {
