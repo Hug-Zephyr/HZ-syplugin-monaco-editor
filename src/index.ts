@@ -913,12 +913,21 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         }
 
         if (submenu.length > 0) {
-            e.detail.menu.addItem({
-                // icon: "iconCode",
-                icon: "icon-monaco-editor",
-                label: this.displayName,
-                submenu,
-            });
+            if (this.config.operates.menu.flatMode) {
+                globalThis.siyuan.menus.menu.addItem({
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    type: "submenu",
+                    submenu,
+                });
+            } else {
+                e.detail.menu.addItem({
+                    // icon: "iconCode",
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    submenu,
+                });
+            }
         }
     }
 
@@ -968,12 +977,21 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         }
 
         if (submenu.length > 0) {
-            e.detail.menu.addItem({
-                // icon: "iconCode",
-                icon: "icon-monaco-editor",
-                label: this.displayName,
-                submenu,
-            });
+            if (this.config.operates.menu.flatMode) {
+                globalThis.siyuan.menus.menu.addItem({
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    type: "submenu",
+                    submenu,
+                });
+            } else {
+                e.detail.menu.addItem({
+                    // icon: "iconCode",
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    submenu,
+                });
+            }
         }
     }
 
@@ -1084,12 +1102,21 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 )),
             });
 
-            e.detail.menu.addItem({
-                // icon: "iconCode",
-                icon: "icon-monaco-editor",
-                label: this.displayName,
-                submenu,
-            });
+            if (this.config.operates.menu.flatMode) {
+                globalThis.siyuan.menus.menu.addItem({
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    type: "submenu",
+                    submenu,
+                });
+            } else {
+                e.detail.menu.addItem({
+                    // icon: "iconCode",
+                    icon: "icon-monaco-editor",
+                    label: this.displayName,
+                    submenu,
+                });
+            }
         }
     }
 
@@ -1178,12 +1205,21 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         }
         finally {
             if (submenu.length > 0) {
-                e.detail.menu.addItem({
-                    // icon: "iconCode",
-                    icon: "icon-monaco-editor",
-                    label: this.displayName,
-                    submenu,
-                });
+                if (this.config.operates.menu.flatMode) {
+                    globalThis.siyuan.menus.menu.addItem({
+                        icon: "icon-monaco-editor",
+                        label: this.displayName,
+                        type: "submenu",
+                        submenu,
+                    });
+                } else {
+                    e.detail.menu.addItem({
+                        // icon: "iconCode",
+                        icon: "icon-monaco-editor",
+                        label: this.displayName,
+                        submenu,
+                    });
+                }
             }
         }
     }

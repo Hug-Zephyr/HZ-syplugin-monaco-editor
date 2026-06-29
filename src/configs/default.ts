@@ -57,6 +57,7 @@ export const DEFAULT_CONFIG: IConfig = {
             doctree: true,
             block: true,
             link: true,
+            flatMode: false,
             open: {
                 enable: true,
                 mouse: {

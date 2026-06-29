@@ -580,6 +580,10 @@
             "title": "常规设置"
         },
         "menuSettings": {
+            "flatMode": {
+                "description": "启用后右键菜单将直接显示\"集成编辑环境\"选项，不再嵌套在\"插件\"子菜单中，减少一层菜单层级",
+                "title": "扁平化菜单层级"
+            },
             "block": {
                 "description": "块图标的上下文菜单（右键菜单）",
                 "title": "块菜单"

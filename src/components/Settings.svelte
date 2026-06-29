@@ -206,6 +206,23 @@
 
     <!-- 菜单面板 -->
     <Panel display={panels[1].key === focusPanel}>
+        <!-- 扁平化菜单层级 -->
+        <Item
+            title={i18n.settings.menuSettings.flatMode.title}
+            text={i18n.settings.menuSettings.flatMode.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Flat Mode"
+                settingValue={config.operates.menu.flatMode}
+                on:changed={async e => {
+                    config.operates.menu.flatMode = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+
         <!-- 文档树菜单 -->
         <Item
             title={i18n.settings.menuSettings.doctree.title}

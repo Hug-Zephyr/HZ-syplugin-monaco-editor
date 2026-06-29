@@ -580,6 +580,10 @@
             "title": "General Settings"
         },
         "menuSettings": {
+            "flatMode": {
+                "description": "Show \"Integrated Editing Environment\" directly in the context menu instead of nesting it under \"Plugins\", reducing one menu level",
+                "title": "Flatten Menu Hierarchy"
+            },
             "block": {
                 "description": "Context menu for block icon",
                 "title": "Block Menu"

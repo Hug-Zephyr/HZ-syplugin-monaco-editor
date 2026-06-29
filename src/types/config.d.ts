@@ -43,6 +43,7 @@ export interface IMenu {
     doctree: boolean; // 文档树菜单
     block: boolean; // 块菜单
     link: boolean; // 超链接菜单
+    flatMode: boolean; // 扁平化菜单层级（直接注入原生菜单，绕开"插件"子菜单）
 
     open: IMouseOperation; // 菜单打开操作
 }

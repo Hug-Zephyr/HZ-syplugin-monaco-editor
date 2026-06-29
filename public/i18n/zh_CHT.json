@@ -580,6 +580,10 @@
             "title": "常規設定"
         },
         "menuSettings": {
+            "flatMode": {
+                "description": "啟用後右鍵選單將直接顯示「整合編輯環境」選項，不再嵌套在「插件」子選單中，減少一層選單層級",
+                "title": "扁平化選單層級"
+            },
             "block": {
                 "description": "塊圖示的上下文選單（右鍵選單）",
                 "title": "塊選單"
