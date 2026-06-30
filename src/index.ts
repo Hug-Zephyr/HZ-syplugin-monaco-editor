@@ -401,6 +401,26 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 /* 编辑器切换 */
                 this.eventBus.on("switch-protyle", this.switchProtyleEventListener);
 
+                /* 直达菜单快捷键 */
+                this.addCommand({
+                    langKey: "command.docTreeShortcut",
+                    langText: this.i18n.command.docTreeShortcut,
+                    hotkey: this.config.operates.menu.shortcut.hotkey,
+                    customHotkey: "",
+                    callback: () => {
+                        this.executeDocTreeShortcut();
+                    },
+                });
+                this.addCommand({
+                    langKey: "command.blockShortcut",
+                    langText: this.i18n.command.blockShortcut,
+                    hotkey: this.config.operates.menu.blockShortcut.hotkey,
+                    customHotkey: "",
+                    callback: () => {
+                        this.executeBlockShortcut();
+                    },
+                });
+
                 // /* 快捷键/命令 */
                 // this.addCommand({
                 //     langKey: "openDesktopWindow",
@@ -838,9 +858,11 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
         // this.logger.debug(e);
 
         const submenu: siyuan.IMenuItemOption[] = [];
+        let docId: string | undefined;
         switch (e.detail.type) {
             case "doc": { // 单文档
                 const id = e.detail.elements.item(0)?.dataset?.nodeId;
+                docId = id;
 
                 if (id) {
                     submenu.push(
@@ -884,7 +906,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                                 breadcrumb: { id },
                                 handler: {
                                     id,
-                                    inline: Inline.mark,
+                                    inline: Inline.span,
                                     language: Language.kramdown,
                                 },
                             }),
@@ -899,7 +921,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                                 breadcrumb: { id },
                                 handler: {
                                     id,
-                                    inline: Inline.span,
+                                    inline: Inline.mark,
                                     language: Language.kramdown,
                                 },
                             }),
@@ -910,6 +932,37 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             }
             default:
                 break;
+        }
+
+        /* 快捷菜单：在"集成编辑环境"上方添加一条直达的菜单项 */
+        if (this.config.operates.menu.shortcut.enable && docId) {
+            const shortcut = this.config.operates.menu.shortcut;
+            const handlerConfig = this.getShortcutHandlerConfig(shortcut.format, docId);
+            const facadeOptions: IFacadeOptions = {
+                type: HandlerType.block,
+                breadcrumb: { id: docId },
+                handler: handlerConfig,
+            };
+            const custom = {
+                icon: "iconCode",
+                title: this.displayName,
+                id: this.CUSTOM_TAB_ID_EDITOR,
+                data: {
+                    options: this.config.editor.options,
+                    facadeOptions,
+                },
+            };
+            const shortcutLabel = this.i18n.settings.menuSettings.shortcut.label
+                .replace("{format}", this.i18n.settings.menuSettings.shortcutFormat[shortcut.format])
+                .replace("{openMode}", this.i18n.settings.menuSettings.shortcutOpenMode[shortcut.openMode]);
+
+            globalThis.siyuan.menus.menu.addItem({
+                icon: "icon-monaco-editor",
+                label: shortcutLabel,
+                click: () => {
+                    this.executeShortcutOpen(shortcut.openMode, custom);
+                },
+            });
         }
 
         if (submenu.length > 0) {
@@ -1101,6 +1154,37 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                     },
                 )),
             });
+
+            /* 快捷菜单：在"集成编辑环境"上方添加一条直达的菜单项 */
+            if (this.config.operates.menu.blockShortcut.enable && context.id) {
+                const shortcut = this.config.operates.menu.blockShortcut;
+                const handlerConfig = this.getShortcutHandlerConfig(shortcut.format, context.id);
+                const shortcutFacadeOptions: IFacadeOptions = {
+                    type: HandlerType.block,
+                    breadcrumb: { id: context.id },
+                    handler: handlerConfig,
+                };
+                const custom = {
+                    icon: "iconCode",
+                    title: this.displayName,
+                    id: this.CUSTOM_TAB_ID_EDITOR,
+                    data: {
+                        options: this.config.editor.options,
+                        facadeOptions: shortcutFacadeOptions,
+                    },
+                };
+                const shortcutLabel = this.i18n.settings.menuSettings.blockShortcut.label
+                    .replace("{format}", this.i18n.settings.menuSettings.shortcutFormat[shortcut.format])
+                    .replace("{openMode}", this.i18n.settings.menuSettings.shortcutOpenMode[shortcut.openMode]);
+
+                globalThis.siyuan.menus.menu.addItem({
+                    icon: "icon-monaco-editor",
+                    label: shortcutLabel,
+                    click: () => {
+                        this.executeShortcutOpen(shortcut.openMode, custom);
+                    },
+                });
+            }
 
             if (this.config.operates.menu.flatMode) {
                 globalThis.siyuan.menus.menu.addItem({
@@ -1577,6 +1661,142 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             },
         });
         return submenu;
+    }
+
+    /**
+     * 获取文档树快捷菜单的处理配置
+     */
+    protected getShortcutHandlerConfig(
+        format: import("@/types/config").DocTreeShortcutFormat,
+        id: string,
+    ): { id: string; inline: Inline; language: Language } {
+        switch (format) {
+            case "markdown-standard":
+                return { id, inline: Inline.span, language: Language.markdown };
+            case "markdown-export":
+                return { id, inline: Inline.mark, language: Language.markdown };
+            case "kramdown-span":
+                return { id, inline: Inline.span, language: Language.kramdown };
+            case "kramdown-mark":
+                return { id, inline: Inline.mark, language: Language.kramdown };
+        }
+    }
+
+    /**
+     * 执行文档树快捷菜单的打开操作
+     */
+    protected async executeShortcutOpen(
+        mode: import("@/types/config").DocTreeShortcutOpenMode,
+        custom: {
+            icon: string;
+            title: string;
+            id: string;
+            data: {
+                options: import("monaco-editor").editor.IStandaloneEditorConstructionOptions;
+                facadeOptions: IFacadeOptions;
+            };
+        },
+    ): Promise<void> {
+        switch (mode) {
+            case "tab":
+                siyuan.openTab({ app: this.app, custom, keepCursor: false, removeCurrentTab: false });
+                break;
+            case "tab-background":
+                siyuan.openTab({ app: this.app, custom, keepCursor: true, removeCurrentTab: false });
+                break;
+            case "tab-right":
+                siyuan.openTab({ app: this.app, custom, position: "right", keepCursor: false, removeCurrentTab: false });
+                break;
+            case "tab-bottom":
+                siyuan.openTab({ app: this.app, custom, position: "bottom", keepCursor: false, removeCurrentTab: false });
+                break;
+            case "window": {
+                const { screenX: x, screenY: y } = globalThis.siyuan.coordinates;
+                const editor = new EditorWindow(this);
+                await editor.init(custom.data);
+                editor.open({
+                    x,
+                    y,
+                    title: custom.title,
+                    ...this.config.window.options,
+                });
+                break;
+            }
+        }
+    }
+
+    /**
+     * 获取当前焦点所在文档树文档的 ID
+     */
+    protected getFocusedDocTreeID(): string | undefined {
+        const el = globalThis.document.querySelector(".sy__file .b3-list-item--focus") as HTMLElement;
+        return el?.dataset?.nodeId;
+    }
+
+    /**
+     * 获取当前焦点所在块的 ID
+     */
+    protected getFocusedBlockID(): string | undefined {
+        const selection = globalThis.getSelection();
+        if (!selection || selection.rangeCount === 0) return;
+        let node: Node | null = selection.getRangeAt(0).startContainer;
+        while (node) {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                const el = node as HTMLElement;
+                if (el.dataset?.nodeId) return el.dataset.nodeId;
+            }
+            node = node.parentElement || node.parentNode as Node || null;
+        }
+    }
+
+    /**
+     * 执行文档树直达菜单快捷键
+     */
+    protected executeDocTreeShortcut(): void {
+        const id = this.getFocusedDocTreeID();
+        if (!id) return;
+        const shortcut = this.config.operates.menu.shortcut;
+        const handlerConfig = this.getShortcutHandlerConfig(shortcut.format, id);
+        const facadeOptions: IFacadeOptions = {
+            type: HandlerType.block,
+            breadcrumb: { id },
+            handler: handlerConfig,
+        };
+        const custom = {
+            icon: "iconCode",
+            title: this.displayName,
+            id: this.CUSTOM_TAB_ID_EDITOR,
+            data: {
+                options: this.config.editor.options,
+                facadeOptions,
+            },
+        };
+        this.executeShortcutOpen(shortcut.openMode, custom);
+    }
+
+    /**
+     * 执行块直达菜单快捷键
+     */
+    protected executeBlockShortcut(): void {
+        const id = this.getFocusedBlockID();
+        if (!id) return;
+        const shortcut = this.config.operates.menu.blockShortcut;
+        const handlerConfig = this.getShortcutHandlerConfig(shortcut.format, id);
+        const facadeOptions: IFacadeOptions = {
+            type: HandlerType.block,
+            breadcrumb: { id },
+            handler: handlerConfig,
+        };
+        const custom = {
+            icon: "iconCode",
+            title: this.displayName,
+            id: this.CUSTOM_TAB_ID_EDITOR,
+            data: {
+                options: this.config.editor.options,
+                facadeOptions,
+            },
+        };
+        this.executeShortcutOpen(shortcut.openMode, custom);
     }
 
     /**

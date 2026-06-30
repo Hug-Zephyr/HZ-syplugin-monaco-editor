@@ -24,7 +24,7 @@
     import Tabs from "@workspace/components/siyuan/setting/tab/Tabs.svelte";
     import Input from "@workspace/components/siyuan/setting/item/Input.svelte";
 
-    import { ItemType } from "@workspace/components/siyuan/setting/item/item";
+    import { ItemType, type IOption } from "@workspace/components/siyuan/setting/item/item";
     import { type ITab } from "@workspace/components/siyuan/setting/tab";
 
     import type MonacoEditorPlugin from "@/index";
@@ -53,6 +53,23 @@
             }, // 确认按钮回调
         );
     }
+
+    /* 文档树快捷菜单的格式选项 */
+    const shortcutFormatOptions: IOption[] = [
+        { key: "markdown-export", text: i18n.settings.menuSettings.shortcutFormat["markdown-export"] },
+        { key: "markdown-standard", text: i18n.settings.menuSettings.shortcutFormat["markdown-standard"] },
+        { key: "kramdown-span", text: i18n.settings.menuSettings.shortcutFormat["kramdown-span"] },
+        { key: "kramdown-mark", text: i18n.settings.menuSettings.shortcutFormat["kramdown-mark"] },
+    ];
+
+    /* 文档树快捷菜单的打开方式选项 */
+    const shortcutOpenModeOptions: IOption[] = [
+        { key: "tab", text: i18n.settings.menuSettings.shortcutOpenMode.tab },
+        { key: "tab-background", text: i18n.settings.menuSettings.shortcutOpenMode["tab-background"] },
+        { key: "tab-right", text: i18n.settings.menuSettings.shortcutOpenMode["tab-right"] },
+        { key: "tab-bottom", text: i18n.settings.menuSettings.shortcutOpenMode["tab-bottom"] },
+        { key: "window", text: i18n.settings.menuSettings.shortcutOpenMode.window },
+    ];
 
     enum PanelKey {
         general, // 常规设置
@@ -240,6 +257,55 @@
             />
         </Item>
 
+        <!-- 快捷菜单 -->
+        <div class="shortcut-group">
+        <Item
+            title={i18n.settings.menuSettings.shortcut.title}
+            text={i18n.settings.menuSettings.shortcut.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Doc Tree Shortcut"
+                settingValue={config.operates.menu.shortcut.enable}
+                on:changed={async e => {
+                    config.operates.menu.shortcut.enable = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        <Item
+            title={i18n.settings.menuSettings.shortcutFormat.title}
+        >
+            <Input
+                slot="input"
+                type={ItemType.select}
+                settingKey="Shortcut Format"
+                settingValue={config.operates.menu.shortcut.format}
+                options={shortcutFormatOptions}
+                on:changed={async e => {
+                    config.operates.menu.shortcut.format = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        <Item
+            title={i18n.settings.menuSettings.shortcutOpenMode.title}
+        >
+            <Input
+                slot="input"
+                type={ItemType.select}
+                settingKey="Shortcut Open Mode"
+                settingValue={config.operates.menu.shortcut.openMode}
+                options={shortcutOpenModeOptions}
+                on:changed={async e => {
+                    config.operates.menu.shortcut.openMode = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        </div>
+
         <!-- 收集箱速记右键菜单 -->
         <Item
             title={i18n.settings.menuSettings.shorthand.title}
@@ -341,6 +407,55 @@
                 }}
             />
         </Item>
+
+        <!-- 块快捷菜单 -->
+        <div class="shortcut-group">
+        <Item
+            title={i18n.settings.menuSettings.blockShortcut.title}
+            text={i18n.settings.menuSettings.blockShortcut.description}
+        >
+            <Input
+                slot="input"
+                type={ItemType.checkbox}
+                settingKey="Block Shortcut"
+                settingValue={config.operates.menu.blockShortcut.enable}
+                on:changed={async e => {
+                    config.operates.menu.blockShortcut.enable = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        <Item
+            title={i18n.settings.menuSettings.shortcutFormat.title}
+        >
+            <Input
+                slot="input"
+                type={ItemType.select}
+                settingKey="Block Shortcut Format"
+                settingValue={config.operates.menu.blockShortcut.format}
+                options={shortcutFormatOptions}
+                on:changed={async e => {
+                    config.operates.menu.blockShortcut.format = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        <Item
+            title={i18n.settings.menuSettings.shortcutOpenMode.title}
+        >
+            <Input
+                slot="input"
+                type={ItemType.select}
+                settingKey="Block Shortcut Open Mode"
+                settingValue={config.operates.menu.blockShortcut.openMode}
+                options={shortcutOpenModeOptions}
+                on:changed={async e => {
+                    config.operates.menu.blockShortcut.openMode = e.detail.value;
+                    await updated();
+                }}
+            />
+        </Item>
+        </div>
 
         <!-- 超链接菜单 -->
         <Item
@@ -466,4 +581,10 @@
 </Panels>
 
 <style lang="less">
+    :global(.shortcut-group .b3-label) {
+        box-shadow: none !important;
+    }
+    :global(.shortcut-group .b3-label:last-child) {
+        box-shadow: 0 15px 0 0 var(--b3-theme-background), 0 16px 0 0 var(--b3-border-color) !important;
+    }
 </style>

@@ -45,8 +45,35 @@ export interface IMenu {
     link: boolean; // 超链接菜单
     flatMode: boolean; // 扁平化菜单层级（直接注入原生菜单，绕开"插件"子菜单）
 
+    /* 文档树快捷菜单 */
+    shortcut: IShortcut;
+
+    /* 块快捷菜单 */
+    blockShortcut: IShortcut;
+
     open: IMouseOperation; // 菜单打开操作
 }
+
+/* 快捷菜单配置 */
+export interface IShortcut {
+    enable: boolean; // 增加直达菜单
+    format: DocTreeShortcutFormat; // 格式
+    openMode: DocTreeShortcutOpenMode; // 打开方式
+    hotkey: string; // 快捷键 (<kbd>Ctrl+Shift+D</kbd>)
+}
+
+export type DocTreeShortcutFormat =
+    | "markdown-standard"   // 标准 Markdown
+    | "markdown-export"     // 导出 Markdown
+    | "kramdown-span"       // kramdown <span>
+    | "kramdown-mark";      // kramdown *mark*
+
+export type DocTreeShortcutOpenMode =
+    | "tab"             // 新页签
+    | "tab-background"  // 后台页签
+    | "tab-right"       // 右侧页签
+    | "tab-bottom"      // 下方页签
+    | "window";         // 新窗口
 
 /* 支持的操作 */
 export interface IOperates {

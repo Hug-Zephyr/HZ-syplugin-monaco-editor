@@ -616,7 +616,36 @@
                 "description": "Context menu for code snippets",
                 "title": "Code Snippets Menu"
             },
+            "shortcut": {
+                "description": "Add a direct shortcut item at the top of the document tree context menu to open the document with preset format and open mode",
+                "label": "Open as {format} in {openMode}",
+                "title": "Add Direct Shortcut"
+            },
+            "blockShortcut": {
+                "description": "Add a direct shortcut item at the top of the block context menu to open the block with preset format and open mode",
+                "label": "Open as {format} in {openMode}",
+                "title": "Add Direct Shortcut"
+            },
+            "shortcutFormat": {
+                "title": "Format",
+                "markdown-export": "Markdown Highlight",
+                "markdown-standard": "Markdown Plain",
+                "kramdown-span": "kramdown Highlight",
+                "kramdown-mark": "kramdown Plain"
+            },
+            "shortcutOpenMode": {
+                "title": "Open Mode",
+                "tab": "New Tab",
+                "tab-background": "Background Tab",
+                "tab-right": "Tab on Right",
+                "tab-bottom": "Tab on Bottom",
+                "window": "New Window"
+            },
             "title": "Menu Settings"
         }
+    },
+    "command": {
+        "docTreeShortcut": "Document Tree Direct Shortcut",
+        "blockShortcut": "Block Direct Shortcut"
     }
 }

@@ -58,6 +58,20 @@ export const DEFAULT_CONFIG: IConfig = {
             block: true,
             link: true,
             flatMode: false,
+
+            shortcut: {
+                enable: false,
+                format: "markdown-standard",
+                openMode: "tab",
+                hotkey: "",
+            },
+
+            blockShortcut: {
+                enable: false,
+                format: "markdown-standard",
+                openMode: "tab",
+                hotkey: "",
+            },
             open: {
                 enable: true,
                 mouse: {

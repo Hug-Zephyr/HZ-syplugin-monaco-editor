@@ -616,7 +616,36 @@
                 "description": "程式碼片段的上下文選單（右鍵選單）",
                 "title": "程式碼片段選單"
             },
+            "shortcut": {
+                "description": "在文檔樹右鍵選單頂部添加一條直達的快捷選單項，點擊即用預設格式和打開方式打開文檔",
+                "label": "以{format}在{openMode}打開",
+                "title": "增加直達選單"
+            },
+            "blockShortcut": {
+                "description": "在塊右鍵選單頂部添加一條直達的快捷選單項，點擊即用預設格式和打開方式打開塊",
+                "label": "以{format}在{openMode}打開",
+                "title": "增加直達選單"
+            },
+            "shortcutFormat": {
+                "title": "格式",
+                "markdown-export": "Markdown 標記",
+                "markdown-standard": "Markdown 原文",
+                "kramdown-span": "kramdown 標記",
+                "kramdown-mark": "kramdown 原文"
+            },
+            "shortcutOpenMode": {
+                "title": "打開方式",
+                "tab": "新頁簽",
+                "tab-background": "背景頁簽",
+                "tab-right": "右側頁簽",
+                "tab-bottom": "下方頁簽",
+                "window": "新視窗"
+            },
             "title": "選單設定"
         }
+    },
+    "command": {
+        "docTreeShortcut": "文檔樹直達選單",
+        "blockShortcut": "塊直達選單"
     }
 }

@@ -616,7 +616,36 @@
                 "description": "代码片段的上下文菜单（右键菜单）",
                 "title": "代码片段菜单"
             },
+            "shortcut": {
+                "description": "在文档树右键菜单顶部添加一条直达的快捷菜单项，点击即用预设格式和打开方式打开文档",
+                "label": "以{format}在{openMode}打开",
+                "title": "增加直达菜单"
+            },
+            "blockShortcut": {
+                "description": "在块右键菜单顶部添加一条直达的快捷菜单项，点击即用预设格式和打开方式打开块",
+                "label": "以{format}在{openMode}打开",
+                "title": "增加直达菜单"
+            },
+            "shortcutFormat": {
+                "title": "格式",
+                "markdown-export": "Markdown 标记",
+                "markdown-standard": "Markdown 原文",
+                "kramdown-span": "kramdown 标记",
+                "kramdown-mark": "kramdown 原文"
+            },
+            "shortcutOpenMode": {
+                "title": "打开方式",
+                "tab": "新页签",
+                "tab-background": "后台页签",
+                "tab-right": "右侧页签",
+                "tab-bottom": "下方页签",
+                "window": "新窗口"
+            },
             "title": "菜单设置"
         }
+    },
+    "command": {
+        "docTreeShortcut": "文档树直达菜单",
+        "blockShortcut": "块直达菜单"
     }
 }
