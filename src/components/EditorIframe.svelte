@@ -38,6 +38,7 @@
     export let originalOptions: IEditorProps["originalOptions"] = undefined;
     export let modifiedOptions: IEditorProps["modifiedOptions"] = undefined;
     export let diffOptions: IEditorProps["diffOptions"] = undefined;
+    export let cursorPosition: IEditorProps["cursorPosition"] = undefined;
 
     var inited = false;
 
@@ -55,6 +56,7 @@
     $: if (inited) bridge.set({ originalOptions });
     $: if (inited) bridge.set({ modifiedOptions });
     $: if (inited) bridge.set({ diffOptions });
+    $: if (inited) bridge.set({ cursorPosition });
 
     bridge.addEventListener("editor-ready", e => {
         // plugin.logger.debug("editor-ready");
@@ -76,6 +78,8 @@
                 originalOptions,
                 modifiedOptions,
                 diffOptions,
+
+                cursorPosition,
             });
             inited = true;
         } else {

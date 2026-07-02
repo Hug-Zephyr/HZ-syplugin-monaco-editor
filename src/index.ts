@@ -76,7 +76,9 @@ import {
 import {
     Inline,
     Language,
+    type IBlockHandlerOptions,
 } from "./handlers/block";
+import { captureWysiwygCursorHint } from "./utils/cursor";
 import { EditorWindow } from "./editor/window";
 import {
     HandlerType,
@@ -869,8 +871,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                         {
                             /* 文档导出预览 */
                             icon: "iconUpload",
-                            label: "Markdown",
-                            accelerator: this.i18n.menu.export.accelerator,
+                            label: this.i18n.settings.menuSettings.shortcutFormat["markdown-export"],
                             submenu: this.buildOpenSubmenu({
                                 type: HandlerType.block,
                                 breadcrumb: { id },
@@ -884,8 +885,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                         {
                             /* 标准 markdown */
                             icon: "iconMarkdown",
-                            label: "Markdown",
-                            accelerator: this.i18n.menu.standard.accelerator,
+                            label: this.i18n.settings.menuSettings.shortcutFormat["markdown-standard"],
                             submenu: this.buildOpenSubmenu({
                                 type: HandlerType.block,
                                 breadcrumb: { id },
@@ -899,8 +899,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                         {
                             /* 使用 <span> 标签的 kramdown */
                             icon: "iconInlineCode",
-                            label: "kramdown",
-                            accelerator: "&lt;span&gt;",
+                            label: this.i18n.settings.menuSettings.shortcutFormat["kramdown-span"],
                             submenu: this.buildOpenSubmenu({
                                 type: HandlerType.block,
                                 breadcrumb: { id },
@@ -914,8 +913,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                         {
                             /* 使用标识符的 kramdown */
                             icon: "iconMarkdown",
-                            label: "kramdown",
-                            accelerator: "*mark*",
+                            label: this.i18n.settings.menuSettings.shortcutFormat["kramdown-mark"],
                             submenu: this.buildOpenSubmenu({
                                 type: HandlerType.block,
                                 breadcrumb: { id },
@@ -960,6 +958,10 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 icon: "icon-monaco-editor",
                 label: shortcutLabel,
                 click: () => {
+                    const cursorHint = captureWysiwygCursorHint();
+                    if (cursorHint && cursorHint.rootId === docId) {
+                        (custom.data.facadeOptions.handler as IBlockHandlerOptions).cursorHint = cursorHint;
+                    }
                     this.executeShortcutOpen(shortcut.openMode, custom);
                 },
             });
@@ -1071,8 +1073,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 /* 文档导出预览 */
                 submenu.push({
                     icon: "iconUpload",
-                    label: "Markdown",
-                    accelerator: this.i18n.menu.export.accelerator,
+                    label: this.i18n.settings.menuSettings.shortcutFormat["markdown-export"],
                     submenu: this.buildOpenSubmenu(merge(
                         facadeOptions,
                         {
@@ -1089,8 +1090,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 /* 显示行内元素 IAL 的 Markdown */
                 submenu.push({
                     icon: "iconMarkdown",
-                    label: "Markdown",
-                    accelerator: "{: style}",
+                    label: this.i18n.settings.menuSettings.shortcutFormat["markdown-export"],
                     submenu: this.buildOpenSubmenu(merge(
                         facadeOptions,
                         {
@@ -1107,8 +1107,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             /* 标准 markdown */
             submenu.push({
                 icon: "iconMarkdown",
-                label: "Markdown",
-                accelerator: this.i18n.menu.standard.accelerator,
+                label: this.i18n.settings.menuSettings.shortcutFormat["markdown-standard"],
                 submenu: this.buildOpenSubmenu(merge(
                     facadeOptions,
                     {
@@ -1124,8 +1123,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             /* 使用 <span> 标签的 kramdown */
             submenu.push({
                 icon: "iconInlineCode",
-                label: "kramdown",
-                accelerator: "&lt;span&gt;",
+                label: this.i18n.settings.menuSettings.shortcutFormat["kramdown-span"],
                 submenu: this.buildOpenSubmenu(merge(
                     facadeOptions,
                     {
@@ -1141,8 +1139,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             /* 使用标识符的 kramdown */
             submenu.push({
                 icon: "iconMarkdown",
-                label: "kramdown",
-                accelerator: "*mark*",
+                label: this.i18n.settings.menuSettings.shortcutFormat["kramdown-mark"],
                 submenu: this.buildOpenSubmenu(merge(
                     facadeOptions,
                     {
@@ -1771,6 +1768,10 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
                 facadeOptions,
             },
         };
+        const cursorHint = captureWysiwygCursorHint();
+        if (cursorHint && cursorHint.rootId === id) {
+            (facadeOptions.handler as IBlockHandlerOptions).cursorHint = cursorHint;
+        }
         this.executeShortcutOpen(shortcut.openMode, custom);
     }
 

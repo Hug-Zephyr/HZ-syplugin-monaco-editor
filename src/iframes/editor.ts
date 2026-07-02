@@ -86,6 +86,7 @@ const bridge = new EditorBridgeSlave(
                         original: data.original,
                         modified: data.modified,
                         options: data.options,
+                        cursorPosition: data.cursorPosition,
                     },
                 });
                 /* 监听更改与保存事件 */

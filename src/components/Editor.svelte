@@ -16,7 +16,7 @@
 -->
 
 <script lang="ts">
-    import { onMount, createEventDispatcher } from "svelte";
+    import { onMount, onDestroy, createEventDispatcher } from "svelte";
 
     import type {
         //
@@ -61,6 +61,7 @@
     export let originalOptions: IEditorProps["originalOptions"] = DEFAULT_EDITOR_PROPS.originalOptions;
     export let modifiedOptions: IEditorProps["modifiedOptions"] = DEFAULT_EDITOR_PROPS.modifiedOptions;
     export let diffOptions: IEditorProps["diffOptions"] = DEFAULT_EDITOR_PROPS.diffOptions;
+    export let cursorPosition: IEditorProps["cursorPosition"] = undefined;
 
     let editorElement: HTMLDivElement; // 编辑器挂载的元素
 
@@ -70,6 +71,7 @@
     var languages: InstanceType<typeof Languages>; // 语言包实例
 
     var inited = false; // 编辑器是否初始化完成
+    var visibilityObserver: IntersectionObserver | undefined; // 可见性观察器
 
     const i18n = plugin.i18n;
     const dispatch = createEventDispatcher<IEditorEvents>();
@@ -187,8 +189,9 @@
         }
     }
 
-    /* 更改编辑器内容 */
+    /* 更改编辑器内容 + 定位光标 (同一 $: 块保证时序) */
     $: {
+        const pos = cursorPosition; // 依赖 cursorPosition, 使其变化时触发此块
         const temp = changable;
         if (inited) {
             changable = false; // 避免触发 changed 监听器
@@ -199,6 +202,17 @@
                 modified && editor.setValue(modified.value);
             }
             changable = temp;
+
+            // 在 setValue 之后立即定位光标, 避免被其他 $set 覆盖
+            if (!diff && pos !== undefined) {
+                const model = editor.getModel();
+                if (model) {
+                    const position = model.getPositionAt(pos);
+                    editor.setPosition(position);
+                    editor.revealPositionInCenter(position);
+                    editor.focus();
+                }
+            }
         }
     }
 
@@ -393,10 +407,25 @@
             });
 
             inited = true;
+            if (!diff) {
+                editor.focus();
+
+                // 切换页签再切回时 iframe 变为不可见/可见, Monaco 会失去光标
+                visibilityObserver = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        editor.focus();
+                    }
+                });
+                visibilityObserver.observe(editorElement);
+            }
         }).catch(err => {
             inited = false;
             plugin.logger.error(err);
         });
+    });
+
+    onDestroy(() => {
+        visibilityObserver?.disconnect();
     });
 </script>
 

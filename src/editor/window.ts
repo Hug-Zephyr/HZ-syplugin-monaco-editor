@@ -73,6 +73,8 @@ export class EditorWindow {
                     originalOptions: handler.originalOptions,
                     modifiedOptions: handler.modifiedOptions,
                     diffOptions: handler.diffOptions,
+
+                    cursorPosition: (handler as { cursorPosition?: number }).cursorPosition,
                 });
             }
         });

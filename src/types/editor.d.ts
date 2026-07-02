@@ -50,6 +50,9 @@ export interface IEditorProps extends IEditorFunction, IEditorOptions {
     /* 编辑器样式 */
     diff: boolean; // 是否为差异对比模式
     locale: string; // 界面语言
+
+    /* 光标定位 */
+    cursorPosition?: number; // 初始光标位置 (markdown 字符偏移量)
 }
 
 /* 编辑器模态 */

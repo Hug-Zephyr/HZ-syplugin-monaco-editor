@@ -35,6 +35,7 @@
     let originalOptions: ComponentProps<EditorIframe>["originalOptions"];
     let modified: ComponentProps<EditorIframe>["modified"];
     let modifiedOptions: ComponentProps<EditorIframe>["modifiedOptions"];
+    let cursorPosition: ComponentProps<EditorIframe>["cursorPosition"];
 
     let fullscreen: ComponentProps<Tab>["fullscreen"] = false; // 是否为全屏模式
 
@@ -73,6 +74,7 @@
 
             modified = tabOptions.handler.modified;
             modifiedOptions = tabOptions.handler.options;
+            cursorPosition = (tabOptions.handler as { cursorPosition?: number }).cursorPosition;
 
             breadcrumb = tabOptions.breadcrumb.breadcrumb;
             breadcrumbItems = tabOptions.breadcrumb.breadcrumbItems;
@@ -124,6 +126,7 @@
                 {modified}
                 {originalOptions}
                 {modifiedOptions}
+                {cursorPosition}
             />
         {/if}
     </div>

@@ -28,6 +28,7 @@ import {
     unescapeHTML,
 } from "@workspace/utils/misc/html";
 import { heightlight2monaco } from "@/editor/language";
+import { resolveMarkdownPosition, type CursorHint } from "@/utils/cursor";
 
 import type { BlockID } from "@workspace/types/siyuan";
 import type { IEditorModel } from "@/types/editor";
@@ -52,12 +53,14 @@ export interface IBlockHandler extends IHandler {
     modified: IEditorModel; // 编辑器模式
     options: IMonacoEditorOptions; // 编辑器选项
     update?: (value: string) => Promise<string>; // 处理并保存编辑器内容的方法 (若未定义则不能更新)
+    cursorPosition?: number; // 初始光标位置 (markdown 字符偏移量)
 }
 
 export interface IBlockHandlerOptions extends IBaseHandlerOptions {
     id: BlockID; // 块 ID
     inline: Inline; // 行内元素样式
     language: Language; // 语言模式
+    cursorHint?: CursorHint; // 光标捕获提示 (用于定位初始光标)
 }
 
 export class BlockHandler extends Handler {
@@ -330,6 +333,15 @@ export class BlockHandler extends Handler {
                 break;
             }
         }
+
+        /* 解析光标位置 (仅对文档块生效) */
+        if (options.cursorHint && handler.modified.value) {
+            handler.cursorPosition = resolveMarkdownPosition(
+                handler.modified.value,
+                options.cursorHint,
+            );
+        }
+
         return handler;
     }
 }

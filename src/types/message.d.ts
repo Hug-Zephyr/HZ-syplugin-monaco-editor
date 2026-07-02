@@ -69,6 +69,8 @@ export interface IMessageEditorInit extends IMessage {
         originalOptions?: IEditorOptions["originalOptions"];
         modifiedOptions?: IEditorOptions["modifiedOptions"];
         diffOptions?: IEditorOptions["diffOptions"];
+
+        cursorPosition?: number; // 初始光标位置
     };
 }
 
@@ -96,7 +98,7 @@ export interface IMessageVditorInit extends IMessage {
 /* 设置编辑器设置项 */
 export interface IMessageEditorSet extends IMessage {
     channel: "editor-set";
-    data: Partial<IEditorFunction> & Partial<IEditorOptions>;
+    data: Partial<IEditorFunction> & Partial<IEditorOptions> & { cursorPosition?: number };
 }
 
 export interface IMessageVditorSet extends IMessage {
