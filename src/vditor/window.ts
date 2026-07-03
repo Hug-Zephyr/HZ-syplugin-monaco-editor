@@ -41,7 +41,7 @@ export class VditorWindow {
     }
 
     public get window() {
-        return this.window;
+        return this._window;
     }
 
     public open(params: IWindowParams) {
@@ -79,7 +79,7 @@ export class VditorWindow {
     }
 
     public close() {
-        this._window.close();
+        this._window?.close();
         this.bridge.destroy();
     }
 }

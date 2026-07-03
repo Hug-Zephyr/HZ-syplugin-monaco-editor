@@ -83,7 +83,8 @@ export class BlockHandler extends Handler {
 
     /* 移除末尾的 IAL */
     protected removeLastIAL(kramdown: string): string {
-        return kramdown.substring(0, kramdown.lastIndexOf("\n{:"));
+        const idx = kramdown.lastIndexOf("\n{:");
+        return idx >= 0 ? kramdown.substring(0, idx) : kramdown;
     }
 
     /* 获取末尾的 IAL */

@@ -24,6 +24,8 @@ export interface CursorHint {
     contextAfter: string;
     /** 光标在块内的可见字符偏移 */
     textOffset: number;
+    /** 在相同可见文本的块中, 当前块是第几个 (从 0 开始) */
+    occurrenceIndex: number;
     /** 光标所在块在文档中的索引 */
     blockIndex: number;
     /** 文档块总数 */
@@ -98,6 +100,7 @@ export function captureWysiwygCursorHint(): CursorHint | undefined {
     const renderedBlocks = getRenderedBlocks(protyle);
     const blockIndex = renderedBlocks.indexOf(block);
     const renderedBlockCount = renderedBlocks.length;
+    const occurrenceIndex = getPreviousSimilarBlockCount(block, blockText, blockType, renderedBlocks);
     const rootId = getProtyleRootId(protyle);
     if (!rootId) {
         return undefined;
@@ -115,6 +118,7 @@ export function captureWysiwygCursorHint(): CursorHint | undefined {
         contextBefore: getTrailingContext(textBeforeCursor),
         contextAfter: getLeadingContext(textAfterCursor),
         textOffset,
+        occurrenceIndex,
         blockIndex,
         blockCount: renderedBlockCount,
         documentRatio: getDocumentRatio(blockIndex, renderedBlockCount),
@@ -285,6 +289,28 @@ function getBlockMarkdown(block: HTMLElement): string | null {
     }
 }
 
+function getPreviousSimilarBlockCount(
+    block: HTMLElement,
+    blockText: string,
+    blockType: string | null,
+    renderedBlocks: HTMLElement[],
+): number {
+    let count = 0;
+    const normalizedBlockText = blockText ? normalizeTextForMatching(blockText) : "";
+
+    for (const candidate of renderedBlocks) {
+        if (candidate === block) break;
+
+        if (blockType && candidate.getAttribute("data-type") !== blockType) continue;
+
+        const candidateChars = getRenderedTextChars(candidate);
+        const candidateText = normalizeTextForMatching(getRenderedTextFromChars(candidateChars));
+        if (candidateText === normalizedBlockText) count += 1;
+    }
+
+    return count;
+}
+
 function getSelectionViewportY(selection: Selection, fallbackElement: HTMLElement): number | null {
     if (selection.rangeCount === 0) {
         return getElementViewportY(fallbackElement);
@@ -355,7 +381,7 @@ function findExactBlockCandidate(
         variants.some((variant) => block.source.trimEnd() === variant.trimEnd()),
     );
     if (candidates.length === 0) return null;
-    return candidates[Math.min(cursorHint.blockIndex, candidates.length - 1)];
+    return chooseBlockCandidate(candidates, blocks.length, cursorHint);
 }
 
 function resolveByVisibleText(
@@ -367,11 +393,54 @@ function resolveByVisibleText(
     const normalizedBlockText = normalizeTextForMatching(blockText);
     const blocks = getIndexedMarkdownBlocks(markdown);
     const candidates = blocks.filter(
-        (block) => normalizeTextForMatching(markdownToVisibleText(block.source)) === normalizedBlockText,
+        (block) =>
+            normalizeTextForMatching(markdownToVisibleText(block.source)) === normalizedBlockText &&
+            markdownBlockMatchesHintType(block, cursorHint),
     );
     if (candidates.length === 0) return null;
-    const block = candidates[Math.min(cursorHint.blockIndex, candidates.length - 1)];
-    return resolveMarkdownBlockCursorPosition(markdown, block, cursorHint);
+    const block = chooseBlockCandidate(candidates, blocks.length, cursorHint);
+    return block ? resolveMarkdownBlockCursorPosition(markdown, block, cursorHint) : null;
+}
+
+function chooseBlockCandidate(
+    candidates: IndexedMarkdownBlock[],
+    blockCount: number,
+    cursorHint: CursorHint,
+): IndexedMarkdownBlock | null {
+    if (candidates.length === 0) return null;
+
+    // 首先尝试用 occurrenceIndex 精确匹配
+    const indexedCandidate = candidates[cursorHint.occurrenceIndex];
+    if (indexedCandidate) return indexedCandidate;
+
+    // 回退: 按近似位置选择最近的候选
+    const approximateIndex = getApproximateBlockIndex(blockCount, cursorHint);
+    return candidates.reduce((best, candidate) =>
+        Math.abs(candidate.index - approximateIndex) < Math.abs(best.index - approximateIndex)
+            ? candidate
+            : best,
+    );
+}
+
+function getApproximateBlockIndex(blockCount: number, cursorHint: CursorHint): number {
+    if (blockCount <= 0) return 0;
+
+    const sourceBlockCount = cursorHint.blockCount;
+    if (cursorHint.blockIndex >= 0 && sourceBlockCount > 1) {
+        return clampPosition(
+            Math.round((cursorHint.blockIndex / (sourceBlockCount - 1)) * (blockCount - 1)),
+            blockCount - 1,
+        );
+    }
+
+    return Math.round(clampRatio(cursorHint.documentRatio) * (blockCount - 1));
+}
+
+function markdownBlockMatchesHintType(
+    block: MarkdownBlock,
+    cursorHint: CursorHint,
+): boolean {
+    return !cursorHint.blockType || getMarkdownBlockType(block.source) === cursorHint.blockType;
 }
 
 function resolveMarkdownBlockCursorPosition(
@@ -392,6 +461,7 @@ function resolveMarkdownBlockCursorPosition(
     return block.start + resolveVisiblePrefixPosition(
         block.source,
         cursorHint.textBeforeCursor,
+        cursorHint.blockText,
     );
 }
 
@@ -473,22 +543,95 @@ function markdownBoundaryToSourcePosition(
 function resolveVisiblePrefixPosition(
     source: string,
     visiblePrefix: string,
+    blockText: string,
 ): number {
     const prefix = normalizeTextForMatching(visiblePrefix);
-    if (!prefix) return 0;
-    // 在源文本中查找子序列匹配
-    return findSubsequenceEnd(source, prefix) ?? Math.min(prefix.length, source.length);
+    if (!prefix) {
+        return findFirstVisibleTextPosition(source, blockText) ?? 0;
+    }
+    return (
+        findSubsequenceEnd(source, prefix) ??
+        findMarkdownPositionByVisibleOffset(source, getVisibleTextLength(prefix)) ??
+        Math.min(prefix.length, source.length)
+    );
 }
 
-function findSubsequenceEnd(source: string, pattern: string): number | null {
-    let patternIdx = 0;
-    for (let i = 0; i < source.length; i += 1) {
-        if (source[i] === pattern[patternIdx]) {
-            patternIdx += 1;
-            if (patternIdx >= pattern.length) return i + 1;
+function findSubsequenceEnd(source: string, target: string): number | null {
+    const targetChars = Array.from(target);
+    let targetIndex = 0;
+
+    for (const { char, end } of buildMarkdownVisibleProjection(source).chars) {
+        targetIndex = skipTargetSpacesBeforeNonSpace(targetChars, targetIndex, char);
+
+        if (char === targetChars[targetIndex]) {
+            targetIndex += 1;
+
+            if (hasMatchedRemainingTarget(targetChars, targetIndex)) {
+                return end;
+            }
         }
     }
+
     return null;
+}
+
+function skipTargetSpacesBeforeNonSpace(
+    targetChars: string[],
+    targetIndex: number,
+    sourceChar: string,
+): number {
+    if (sourceChar === " ") return targetIndex;
+    let next = targetIndex;
+    while (targetChars[next] === " ") next += 1;
+    return next;
+}
+
+function hasMatchedRemainingTarget(targetChars: string[], targetIndex: number): boolean {
+    for (let i = targetIndex; i < targetChars.length; i += 1) {
+        if (targetChars[i] !== " ") return false;
+    }
+    return true;
+}
+
+function findFirstVisibleTextPosition(source: string, blockText: string): number | null {
+    const normalizedBlockText = normalizeTextForMatching(blockText);
+    const firstChar = Array.from(normalizedBlockText)[0];
+    if (!firstChar) return 0;
+
+    const chars = buildMarkdownVisibleProjection(source).chars;
+    for (const { char, start } of chars) {
+        if (char === firstChar) return start;
+    }
+    return null;
+}
+
+function getVisibleTextLength(text: string): number {
+    return Array.from(normalizeTextForOffset(text)).length;
+}
+
+function findMarkdownPositionByVisibleOffset(
+    source: string,
+    targetVisibleOffset: number,
+): number | null {
+    const chars = buildMarkdownVisibleProjection(source).chars;
+    if (targetVisibleOffset <= 0) return chars[0]?.start ?? 0;
+
+    let visibleOffset = 0;
+    let previousVisibleWasSpace = false;
+    let lastPosition: number | null = chars[0]?.start ?? null;
+
+    for (const char of chars) {
+        const shouldCount = char.char !== " " || !previousVisibleWasSpace;
+        previousVisibleWasSpace = char.char === " ";
+
+        if (shouldCount) {
+            visibleOffset += 1;
+            if (visibleOffset >= targetVisibleOffset) return char.end;
+        }
+        lastPosition = char.end;
+    }
+
+    return lastPosition;
 }
 
 // ==================== Markdown 解析 ====================
@@ -560,6 +703,18 @@ function getMarkdownLines(markdown: string): MarkdownLine[] {
 
 function markdownToVisibleText(markdown: string): string {
     return buildMarkdownVisibleProjection(markdown).text;
+}
+
+function getMarkdownBlockType(source: string): string | null {
+    const firstLine = source.split("\n", 1)[0] ?? "";
+
+    if (/^[ \t]{0,3}#{1,6}[ \t]+/.test(firstLine)) return "NodeHeading";
+    if (/^[ \t]{0,3}>[ \t]?/.test(firstLine)) return "NodeBlockquote";
+    if (/^[ \t]*(?:[-+*]|\d+[.)])[ \t]+/.test(firstLine)) return "NodeList";
+    if (/^[ \t]*(`{3,}|~{3,})/.test(firstLine)) return "NodeCodeBlock";
+    if (/^[ \t]{0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/.test(firstLine)) return "NodeThematicBreak";
+
+    return "NodeParagraph";
 }
 
 function buildMarkdownVisibleProjection(markdown: string): MarkdownVisibleProjection {
@@ -701,7 +856,11 @@ function mergeTextRanges(ranges: TextRange[]): TextRange[] {
 // ==================== 工具函数 ====================
 
 function normalizeMarkdownForSave(markdown: string): string {
-    return markdown.replace(/^(\uFEFF|\0|\r)/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    return markdown
+        .replace(/^\uFEFF/, "")
+        .replace(/\r\n?/g, "\n")
+        .replace(/\u00A0/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "");
 }
 
 function normalizeTextForMatching(text: string): string {

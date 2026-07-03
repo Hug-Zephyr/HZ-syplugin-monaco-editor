@@ -19,7 +19,7 @@
 export function getElementScreenPosition(element: HTMLElement) {
     const rect = element.getBoundingClientRect();
     const screenX = (globalThis as any).mozInnerScreenX ?? globalThis.screenX;
-    const screenY = (globalThis as any).mozInnerscreenY ?? globalThis.screenY;
+    const screenY = (globalThis as any).mozInnerScreenY ?? globalThis.screenY;
 
     return {
         x: screenX + rect.x,

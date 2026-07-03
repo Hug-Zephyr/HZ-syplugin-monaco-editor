@@ -14,7 +14,17 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 export function span(text: string, className: string, tag: string = "span"): string {
-    return `<${tag} class="${className}">${text}</${tag}>`;
+    const escapedText = text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const escapedClass = className
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    return `<${tag} class="${escapedClass}">${escapedText}</${tag}>`;
 }
 
 export function fn__code(text: string): string {

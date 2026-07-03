@@ -426,6 +426,8 @@
 
     onDestroy(() => {
         visibilityObserver?.disconnect();
+        diffEditor?.dispose();
+        editor?.dispose();
     });
 </script>
 

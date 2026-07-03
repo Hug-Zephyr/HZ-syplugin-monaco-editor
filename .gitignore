@@ -26,3 +26,5 @@ packages/**/node_modules/
 *.njsproj
 *.sln
 *.sw?
+
+code-review_result

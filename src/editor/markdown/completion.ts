@@ -87,7 +87,7 @@ export class MarkdownCompletion implements Monaco.languages.CompletionItemProvid
     protected readonly displayMathSuggestionsJSON: string;
 
     constructor(
-        public readonly pluign: IPlugin,
+        public readonly plugin: IPlugin,
         protected readonly _monaco: typeof Monaco,
     ) {
         /* 构造 */

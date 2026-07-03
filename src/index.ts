@@ -288,6 +288,7 @@ export default class MonacoEditorPlugin extends siyuan.Plugin {
             })
             .catch(error => this.logger.error(error))
             .finally(() => {
+                this.config ??= DEFAULT_CONFIG as IConfig;
                 const plugin = this;
 
                 /* 添加编辑器侧边面板 */

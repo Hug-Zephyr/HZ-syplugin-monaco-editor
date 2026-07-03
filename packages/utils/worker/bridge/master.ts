@@ -53,14 +53,17 @@ export class WorkerBridgeMaster<
         const start = Date.now();
         return new Promise<number>((resolve, reject) => {
             const timer = setTimeout(() => {
+                this.port.removeEventListener("message", listener);
                 reject(new Error(`timeout: ${timeout}`));
             }, timeout);
-            this.port.addEventListener("message", (e: MessageEvent<"pong">) => {
+            const listener = (e: MessageEvent<"pong">) => {
                 if (e.data === "pong") {
                     clearTimeout(timer);
+                    this.port.removeEventListener("message", listener);
                     resolve(Date.now() - start);
                 }
-            });
+            };
+            this.port.addEventListener("message", listener);
             this.port.postMessage("ping");
         });
     }

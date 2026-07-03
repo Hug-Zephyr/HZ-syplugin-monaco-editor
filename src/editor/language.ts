@@ -132,8 +132,10 @@ export class Languages {
     protected readonly _map_id_extension = new Map<string, string>(); // 语言 ID -> 文件扩展名
     protected readonly _map_id_mimetype = new Map<string, string>(); // 语言 ID -> mine-type
 
+    protected readonly _disposables: Monaco.IDisposable[] = [];
+
     constructor(
-        public readonly pluign: IPlugin,
+        public readonly plugin: IPlugin,
         protected readonly _monaco: typeof Monaco,
         protected readonly _dispatch: ReturnType<typeof createEventDispatcher<IEditorEvents>>
     ) {
@@ -143,9 +145,9 @@ export class Languages {
             this._set_id.add(id);
 
             /* 注册思源相关超链接解析器 */
-            this._monaco.languages.registerLinkProvider(id, this.siyuanLinkProvider);
+            this._disposables.push(this._monaco.languages.registerLinkProvider(id, this.siyuanLinkProvider));
             /* 注册思源相关超链接悬浮解析器 */
-            this._monaco.languages.registerHoverProvider(id, this.siyuanHoverProvider);
+            this._disposables.push(this._monaco.languages.registerHoverProvider(id, this.siyuanHoverProvider));
 
 
             if (lang.aliases) {
@@ -177,9 +179,14 @@ export class Languages {
         this._map_extension_id.set(".drawio", "xml");
 
         /* 注册 Markdown 格式化工具 */
-        this._monaco.languages.registerDocumentFormattingEditProvider("markdown", new MarkdownFormatter(this.pluign, this._monaco));
+        this._disposables.push(this._monaco.languages.registerDocumentFormattingEditProvider("markdown", new MarkdownFormatter(this.plugin, this._monaco)));
         /* 注册 Markdown 自动补全工具 */
-        this._monaco.languages.registerCompletionItemProvider("markdown", new MarkdownCompletion(this.pluign, this._monaco));
+        this._disposables.push(this._monaco.languages.registerCompletionItemProvider("markdown", new MarkdownCompletion(this.plugin, this._monaco)));
+    }
+
+    public dispose() {
+        this._disposables.forEach(d => d.dispose());
+        this._disposables.length = 0;
     }
 
     /* 鼠标悬浮在思源链接 */
@@ -194,14 +201,14 @@ export class Languages {
             if (siyuan_token) { // 如果悬浮在思源 token 上方
                 return new Promise((resolve, reject) => {
                     const timer = setTimeout(() => {
-                        // this.pluign.logger.info(siyuan_token);
+                        // this.plugin.logger.info(siyuan_token);
                         this._dispatch("hover", { id: siyuan_token.id }); // 派遣鼠标悬浮事件
                         resolve(hover);
                     }, 1_000); // 悬浮 1s 后派遣悬浮事件
 
                     /* 鼠标移出时调用 */
                     token.onCancellationRequested((e) => {
-                        // this.pluign.logger.debug(e);
+                        // this.plugin.logger.debug(e);
                         clearTimeout(timer);
                         resolve(hover);
                     });
@@ -240,15 +247,15 @@ export class Languages {
                     };
                     switch (token.type) {
                         case SiyuanTokenType.link: { // 思源超链接
-                            link.tooltip = this.pluign.i18n.editor.tooltip.siyuanBlockHyperlink.label;
+                            link.tooltip = this.plugin.i18n.editor.tooltip.siyuanBlockHyperlink.label;
                             break;
                         }
                         case SiyuanTokenType.reference: { // 思源块引用
-                            link.tooltip = this.pluign.i18n.editor.tooltip.siyuanBlockReference.label;
+                            link.tooltip = this.plugin.i18n.editor.tooltip.siyuanBlockReference.label;
                             break;
                         }
                         case SiyuanTokenType.id: { // 思源块 ID
-                            link.tooltip = this.pluign.i18n.editor.tooltip.siyuanBlockID.label;
+                            link.tooltip = this.plugin.i18n.editor.tooltip.siyuanBlockID.label;
                             break;
                         }
                     }
@@ -262,7 +269,7 @@ export class Languages {
             };
         },
         resolveLink: (link: ISiyuanLink, token) => {
-            // this.pluign.logger.info(link);
+            // this.plugin.logger.info(link);
 
             switch (link.type) {
                 case SiyuanTokenType.link: { // 思源超链接

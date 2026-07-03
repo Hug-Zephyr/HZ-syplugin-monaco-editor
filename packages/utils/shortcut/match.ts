@@ -23,7 +23,7 @@ import type {
 /**
  * 判断是否为预期的值
  */
-export function isMathced<T>(value: T, checker: TChecker<T>): boolean {
+export function isMatched<T>(value: T, checker: TChecker<T>): boolean {
     switch (true) {
         case (checker instanceof Set):
             return (checker as Set<T>).has(value);
@@ -41,7 +41,7 @@ export function isMatchedKeyboardEvent(
     e: KeyboardEvent,
     status: IKeyboardStatus,
 ) {
-    return isMathced(e.key, status.key)
+    return isMatched(e.key, status.key)
         && e.type === status.type
         && e.altKey === status.altKey
         && e.ctrlKey === status.ctrlKey
@@ -54,7 +54,7 @@ export function isMatchedMouseEvent(
     e: MouseEvent,
     status: IMouseStatus,
 ) {
-    return isMathced(e.button, status.button)
+    return isMatched(e.button, status.button)
         && e.type === status.type
         && e.altKey === status.altKey
         && e.ctrlKey === status.ctrlKey
@@ -67,7 +67,7 @@ export function isMatchedTypeEvent(
     e: KeyboardEvent | MouseEvent,
     status: ITypeStatus,
 ) {
-    return isMathced(e.type, status.type)
+    return isMatched(e.type, status.type)
         && e.altKey === status.altKey
         && e.ctrlKey === status.ctrlKey
         && e.metaKey === status.metaKey

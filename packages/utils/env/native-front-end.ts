@@ -97,7 +97,7 @@ export function isSiyuanParent(): boolean {
 }
 
 export function isSiyuanTop(): boolean {
-    return !isSiyuan() && !!globalThis.parent?.siyuan;
+    return !isSiyuan() && !!globalThis.top?.siyuan;
 }
 
 export function isAndroid(): boolean {

@@ -39,7 +39,7 @@ export enum ColumnAlignment {
 
 export class MarkdownFormatter implements Monaco.languages.DocumentFormattingEditProvider {
     constructor(
-        public readonly pluign: IPlugin,
+        public readonly plugin: IPlugin,
         protected readonly _monaco: typeof Monaco,
     ) { }
 
